@@ -1,25 +1,35 @@
-import logo from './logo.svg';
-import './App.css';
+import React from 'react'
+import Image from './Image'
+import Name from './Name'
+import Price from './Price'
+import Description from './Description'
+import Card from 'react-bootstrap/Card'
 
-function App() {
+const firstName = 'Safiatou'
+
+export default function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div className="app-wrapper">
+      <Card className="product-card" style={{ width: '18rem' }}>
+        <Image />
+        <Card.Body>
+          <Card.Title><Name /></Card.Title>
+          <Card.Text>
+            <Price />
+            <Description />
+          </Card.Text>
+        </Card.Body>
+      </Card>
+      <h2 className="greeting">
+        {firstName ? `Hello, ${firstName}!` : 'Hello, there!'}
+      </h2>
+      {firstName && (
+        <img
+          src="https://i.pravatar.cc/100"
+          alt={firstName}
+          className="avatar"
+        />
+      )}
     </div>
-  );
+  )
 }
-
-export default App;
